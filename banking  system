@@ -1,0 +1,155 @@
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+class Bank
+{
+private:
+    int balance;
+
+    // Save balance in file
+    void saveBalance()
+    {
+        ofstream file("balance.txt");
+        file << balance;
+        file.close();
+    }
+
+public:
+
+    // Constructor
+    Bank()
+    {
+        ifstream file("balance.txt");
+
+        if (file >> balance)
+        {
+            cout << "Previous Balance Loaded!" << endl;
+        }
+        else
+        {
+            balance = 10000;
+            saveBalance();
+        }
+
+        file.close();
+    }
+
+    // Deposit
+    void deposit(int amount)
+    {
+        if (amount > 0)
+        {
+            balance = balance + amount;
+            saveBalance();
+
+            cout << "\nDeposit Successful!" << endl;
+            cout << "Balance = " << balance << endl;
+        }
+        else
+        {
+            cout << "Invalid Amount!" << endl;
+        }
+    }
+
+    // Withdraw
+    void withdraw(int amount)
+    {
+        if (amount > 0 && amount <= balance)
+        {
+            balance = balance - amount;
+            saveBalance();
+
+            cout << "\nWithdraw Successful!" << endl;
+            cout << "Balance = " << balance << endl;
+        }
+        else
+        {
+            cout << "\nInsufficient Balance or Invalid Amount!" << endl;
+        }
+    }
+
+    // Check Balance
+    void showbalance()
+    {
+        cout << "\nCurrent Balance: " << balance << endl;
+    }
+};
+
+int main()
+{
+    Bank b1;
+
+    int ch, amount;
+
+    // Password Protection
+    int password = 2519;
+    int enterpassword;
+    int chance = 3;
+
+    while (chance > 0)
+    {
+        cout << "\nEnter Your Password: ";
+        cin >> enterpassword;
+
+        if (enterpassword == password)
+        {
+            cout << "\nLogin Successful!" << endl;
+            break;
+        }
+        else
+        {
+            chance--;
+
+            cout << "Wrong Password!" << endl;
+            cout << "Remaining Chances: " << chance << endl;
+        }
+    }
+
+    if (chance == 0)
+    {
+        cout << "\nAll 3 Chances Are Over!" << endl;
+        return 0;
+    }
+
+    // ATM Menu
+    while (true)
+    {
+        cout << "\n======= ATM MENU =======" << endl;
+        cout << "1. Deposit" << endl;
+        cout << "2. Withdraw" << endl;
+        cout << "3. Check Balance" << endl;
+        cout << "4. Exit" << endl;
+
+        cout << "\nEnter Your Choice: ";
+        cin >> ch;
+
+        switch (ch)
+        {
+            case 1:
+                cout << "Enter Deposit Amount: ";
+                cin >> amount;
+                b1.deposit(amount);
+                break;
+
+            case 2:
+                cout << "Enter Withdraw Amount: ";
+                cin >> amount;
+                b1.withdraw(amount);
+                break;
+
+            case 3:
+                b1.showbalance();
+                break;
+
+            case 4:
+                cout << "\nThank You For Using ATM!";
+                return 0;
+
+            default:
+                cout << "\nInvalid Choice!" << endl;
+        }
+    }
+
+    return 0;
+}
